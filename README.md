@@ -1,189 +1,166 @@
-Libft - Your Very First Own Library
-📖 About
-Libft is a foundational C programming project that involves creating your own library of essential functions. This library serves as a collection of general-purpose functions that will be the building blocks for future C projects. The project helps you understand how standard library functions work by implementing them from scratch.
-🎯 Project Objectives
+# Libft
 
-Understanding: Learn how standard C library functions work internally
-Implementation: Code your own versions of essential libc functions
-Foundation: Create a reusable library for future projects
-Best Practices: Follow strict coding standards and memory management rules
+**Libft** is a foundational C programming project that involves creating your own library of essential functions from scratch. This library serves as a collection of general-purpose functions that will be the building blocks for all future C projects in the 42 School curriculum.
 
-📋 Requirements
-Technical Specifications
+## 🚀 Features
 
-Language: C
-Compilation: Must compile with flags -Wall -Wextra -Werror
-Compiler: cc
-Archive Tool: ar (libtool is forbidden)
-Coding Standard: Must follow the Norm
-Memory Management: No memory leaks allowed
-Error Handling: No unexpected crashes (segfaults, bus errors, etc.)
+- **Standard Library Recreation**: Implement essential libc functions with `ft_` prefix
+- **Memory Management**: Safe allocation, copying, and manipulation functions
+- **String Operations**: Comprehensive string handling and manipulation
+- **Linked List Implementation**: Complete linked list data structure with utilities
+- **File Descriptor I/O**: Output functions for different file descriptors
+- **Utility Functions**: Additional helper functions not found in standard library
 
-File Structure
+## 📋 Requirements
+
+- **Language**: C
+- **Compilation**: `-Wall -Wextra -Werror`
+- **Output**: `libft.a` static library
+- **Coding Standard**: Must follow 42 Norm
+- **Memory Management**: No leaks, proper error handling
+
+## 📁 Project Structure
+
+```
 libft/
 ├── Makefile
 ├── libft.h
-├── ft_*.c (mandatory functions)
-├── ft_*_bonus.c (bonus functions)
-└── libft.a (compiled library)
-🔧 Makefile Rules
-Your Makefile must include these rules:
+├── ft_*.c              # Mandatory functions
+├── ft_*_bonus.c        # Bonus functions
+└── libft.a             # Compiled library
+```
 
-$(NAME) / all: Compile the library
-clean: Remove object files
-fclean: Remove object files and library
-re: Recompile everything
-bonus: Compile with bonus functions
+## 📚 Function Categories
 
-📚 Function Categories
-Part 1 - Libc Functions
-Recreate these standard library functions with ft_ prefix:
-Character Classification & Conversion
+### Part 1 - Standard Library Functions
 
-ft_isalpha - Check if character is alphabetic
-ft_isdigit - Check if character is digit
-ft_isalnum - Check if character is alphanumeric
-ft_isascii - Check if character is ASCII
-ft_isprint - Check if character is printable
-ft_toupper - Convert to uppercase
-ft_tolower - Convert to lowercase
+**Character Functions**
+- `ft_isalpha`, `ft_isdigit`, `ft_isalnum`, `ft_isascii`, `ft_isprint`
+- `ft_toupper`, `ft_tolower`
 
-String Functions
+**String Functions**
+- `ft_strlen`, `ft_strlcpy`, `ft_strlcat`, `ft_strchr`, `ft_strrchr`
+- `ft_strncmp`, `ft_strnstr`, `ft_strdup`
 
-ft_strlen - Calculate string length
-ft_strlcpy - Size-bounded string copy
-ft_strlcat - Size-bounded string concatenation
-ft_strchr - Locate character in string
-ft_strrchr - Locate character in string (reverse)
-ft_strncmp - Compare strings up to n characters
-ft_strnstr - Locate substring in string
-ft_strdup - Duplicate string (uses malloc)
+**Memory Functions** 
+- `ft_memset`, `ft_bzero`, `ft_memcpy`, `ft_memmove`
+- `ft_memchr`, `ft_memcmp`, `ft_calloc`
 
-Memory Functions
+**Conversion**
+- `ft_atoi`
 
-ft_memset - Fill memory with constant byte
-ft_bzero - Zero memory
-ft_memcpy - Copy memory area
-ft_memmove - Copy memory area (handles overlap)
-ft_memchr - Scan memory for character
-ft_memcmp - Compare memory areas
-ft_calloc - Allocate and zero memory
+### Part 2 - Additional Functions
 
-Conversion
+**String Utilities**
+- `ft_substr`, `ft_strjoin`, `ft_strtrim`, `ft_split`
+- `ft_itoa`, `ft_strmapi`, `ft_striteri`
 
-ft_atoi - Convert string to integer
+**File Descriptor I/O**
+- `ft_putchar_fd`, `ft_putstr_fd`, `ft_putendl_fd`, `ft_putnbr_fd`
 
-Part 2 - Additional Functions
-Extended functionality not in standard libc:
+### Bonus - Linked List Functions
 
-ft_substr - Extract substring
-ft_strjoin - Concatenate two strings
-ft_strtrim - Trim characters from string ends
-ft_split - Split string by delimiter
-ft_itoa - Convert integer to string
-ft_strmapi - Apply function to each character with index
-ft_striteri - Apply function to each character (in-place)
-
-File Descriptor Functions
-
-ft_putchar_fd - Output character to file descriptor
-ft_putstr_fd - Output string to file descriptor
-ft_putendl_fd - Output string + newline to file descriptor
-ft_putnbr_fd - Output number to file descriptor
-
-Bonus Part - Linked List Functions
-Work with this structure:
-ctypedef struct s_list
+**List Structure**
+```c
+typedef struct s_list
 {
-    void *content;
-    struct s_list *next;
-} t_list;
-Bonus functions:
+    void            *content;
+    struct s_list   *next;
+}   t_list;
+```
 
-ft_lstnew - Create new list node
-ft_lstadd_front - Add node at beginning
-ft_lstsize - Count list nodes
-ft_lstlast - Get last node
-ft_lstadd_back - Add node at end
-ft_lstdelone - Delete single node
-ft_lstclear - Delete and free entire list
-ft_lstiter - Apply function to each node
-ft_lstmap - Create new list by applying function
+**List Operations**
+- `ft_lstnew`, `ft_lstadd_front`, `ft_lstadd_back`
+- `ft_lstsize`, `ft_lstlast`, `ft_lstdelone`, `ft_lstclear`
+- `ft_lstiter`, `ft_lstmap`
 
-🚀 Getting Started
-Compilation
-bash# Compile mandatory part
+## 🔧 Usage
+
+### Compilation
+```bash
+# Compile mandatory functions
 make
 
-# Compile with bonus
+# Compile with bonus functions
 make bonus
 
-# Clean object files
-make clean
-
-# Remove everything and recompile
+# Clean and rebuild
 make re
-Usage Example
-c#include "libft.h"
+```
+
+### Example Usage
+```c
+#include "libft.h"
 
 int main(void)
 {
     char *str = ft_strdup("Hello, World!");
-    int len = ft_strlen(str);
+    char **words = ft_split(str, ' ');
     
-    ft_putstr_fd("String: ", 1);
-    ft_putstr_fd(str, 1);
-    ft_putchar_fd('\n', 1);
+    ft_putstr_fd("Original: ", 1);
+    ft_putendl_fd(str, 1);
+    
+    // Use split words...
     
     free(str);
+    // Free split array...
     return (0);
 }
-⚠️ Important Notes
-Global Variables
+```
 
-Forbidden: No global variables allowed
-Use static functions for helpers within the same file
+### Linking
+```bash
+gcc -Wall -Wextra -Werror main.c -L. -lft -o program
+```
 
-Memory Management
+## 📊 Function Overview
 
-All allocated memory must be properly freed
-Handle edge cases (NULL pointers, empty strings, etc.)
-Test for memory leaks
+| Category | Count | Examples |
+|----------|-------|----------|
+| Character | 7 | `ft_isalpha`, `ft_toupper` |
+| String | 8 | `ft_strlen`, `ft_strjoin` |
+| Memory | 7 | `ft_memcpy`, `ft_calloc` |
+| Additional | 11 | `ft_split`, `ft_itoa` |
+| Bonus List | 9 | `ft_lstnew`, `ft_lstmap` |
 
-Bonus Requirements
+## ⚠️ Important Notes
 
-Bonus part only evaluated if mandatory part is PERFECT
-All mandatory functions must work flawlessly
-Use separate _bonus.c and _bonus.h files
+### Mandatory Requirements
+- **No Global Variables**: Use static functions for internal helpers
+- **Memory Safety**: All allocated memory must be freed
+- **Error Handling**: Handle NULL pointers and edge cases
+- **Standards Compliance**: Follow original function behaviors from man pages
 
-Standards Compliance
+### Bonus Requirements
+- Bonus evaluated only if mandatory part is **PERFECT**
+- Use separate `*_bonus.c` and `*_bonus.h` files
+- All bonus functions must work flawlessly
 
-Follow the original function behaviors as documented in their man pages
-Do not use the restrict qualifier
-Do not compile with -std=c99 flag
+## 🧪 Testing Strategy
 
-🧪 Testing
-Create comprehensive tests to verify:
+Essential tests to verify:
+- ✅ Functionality matches standard library behavior
+- ✅ Edge cases (NULL pointers, empty strings, boundary values)
+- ✅ Memory leaks using `valgrind`
+- ✅ Compilation with required flags
+- ✅ All Makefile rules work correctly
 
-✅ Basic functionality matches standard library
-✅ Edge cases (NULL pointers, empty strings, boundary values)
-✅ Memory leaks using tools like valgrind
-✅ Compilation with required flags
-✅ Makefile rules work correctly
+## 🎯 Learning Outcomes
 
-📝 Tips for Success
+- **Systems Programming**: Understanding how standard functions work internally
+- **Memory Management**: Safe allocation and deallocation practices
+- **Data Structures**: Linked list implementation and manipulation
+- **Library Development**: Creating reusable, modular code
+- **Code Quality**: Following strict coding standards and best practices
 
-Read the man pages carefully for each function
-Test extensively - edge cases are crucial
-Memory management - always check for leaks
-Code organization - use helper functions wisely
-Norm compliance - check your code style
-Incremental development - implement and test one function at a time
+## 🔄 Future Integration
 
-🔄 Future Usage
-This library will be used in subsequent 42 projects, so ensure it's:
+This library serves as the foundation for all subsequent 42 projects:
+- Used in `ft_printf`, `get_next_line`, and other projects
+- Expandable architecture for adding new functions
+- Robust implementation for production-level code
+- Thoroughly tested and optimized for performance
 
-Robust: Handles all edge cases
-Efficient: Well-optimized implementations
-Expandable: Easy to add new functions later
-Reliable: Thoroughly tested and bug-free
+---
+
+**Libft** is the cornerstone of the 42 curriculum, teaching essential C programming skills and establishing the foundation for advanced systems programming projects.
